@@ -14,8 +14,7 @@ const SendSol = () => {
   const { publicKey, sendTransaction } = useWallet();
   const { connection } = useConnection();
 
-  const sendSol = async (event) => {
-    event.preventDefault();
+  const sendSol = async () => {
 
     if (!publicKey) {
       console.error("Wallet not connected");
@@ -50,7 +49,7 @@ const SendSol = () => {
         }}
         placeholder="Wallet Address"
       ></Input>
-      <Button type="submit" onClick={sendSol} className="w-full">
+      <Button type="button" onClick={sendSol} className="w-full">
         Send me <b>0.05 sol!</b>
       </Button>
     </form>
